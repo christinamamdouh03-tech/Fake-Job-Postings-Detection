@@ -9,7 +9,8 @@ st.caption("Interactive app for project overview, insights, model evaluation, an
 
 page = st.sidebar.radio("Section", ["Overview & Insights", "Prediction", "Evaluation"])
 
-model_path = "models/fake_job_model.pkl" if os.path.exists("models/fake_job_model.pkl") else "fake_job_model.pkl"
+model_path = os.path.join(os.path.dirname(__file__), "..", "fake_job_model.pkl")
+model = joblib.load(model_path)
 
 if page == "Overview & Insights":
     st.subheader("Project Overview")
